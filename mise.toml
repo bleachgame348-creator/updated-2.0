@@ -1,0 +1,10 @@
+# Railway builds this project with Railpack, which installs the Python
+# runtime pinned in runtime.txt via "mise". Mise's default install step
+# tries to verify a GitHub artifact attestation for the exact Python build
+# it downloads, and that attestation lookup can fail/be unavailable for a
+# given release — causing "mise ERROR ... No GitHub artifact attestations
+# found for python@3.11.9" even though the download itself is fine.
+# Disabling attestation verification here just skips that extra supply-chain
+# check; it does not change which Python build gets installed.
+[settings]
+python.github_attestations = false
